@@ -5050,7 +5050,7 @@
     const DOCK_SCOOTER = {
       height: 1.0,
       wheels: [
-        { c: [0.189, 0.189], r: 0.194, spokes: 0, hub: 0.055 },
+        { c: [0.189, 0.189], r: 0.189, spokes: 0, hub: 0.055 },
         { c: [1.235, 0.197], r: 0.189, spokes: 0, hub: 0.055 },
       ],
       strokes: [
@@ -5065,8 +5065,8 @@
 
         // The big front mudguard, hugging the wheel from its front tip over the top and back
         // behind the leg shield. An arc, so it sits a constant gap off the tyre.
-        ['arc', 0.189, 0.189, 0.252, 163, 38],
-        ['quad', -0.052, 0.263, 0.005, 0.318, 0.058, 0.347],
+        ['arc', 0.189, 0.189, 0.252, 163, 32.95],
+        ['quad', -0.052, 0.263, 0.005, 0.318, 0.0684, 0.3345],
 
         // The front body as one closed loop: apron underside, apron face, cowl, leg shield,
         // and back down to where the deck starts. Closing it is what makes it read as a body
@@ -5087,35 +5087,53 @@
         ['line', 0.500, 0.295, 0.439, 0.228],
 
         // Headlamp, bar and mirror boss.
-        ['quad', 0.360, 0.800, 0.410, 0.862, 0.470, 0.848],
-        ['line', 0.560, 0.845, 0.640, 0.828],
+        ['quad', 0.3666, 0.8078, 0.4415, 0.8921, 0.5383, 0.8102],
+        ['line', 0.5752, 0.8418, 0.5967, 0.8372],
         ['arc', 0.616, 0.832, 0.020, 0, 360],
 
         // The deck, running slightly downhill to the back the way the drawing has it.
         ['line', 0.439, 0.228, 0.845, 0.205],
 
-        // The rear body, also closed: up off the deck, an arch clear over the rear wheel, the
-        // tail, the seat top, and the seat's front face back down to the deck.
-        ['quad', 0.845, 0.205, 0.980, 0.250, 1.060, 0.300],
-        ['quad', 1.060, 0.300, 1.180, 0.460, 1.300, 0.405],
-        ['quad', 1.300, 0.405, 1.420, 0.400, 1.470, 0.425],
-        ['quad', 1.470, 0.425, 1.515, 0.525, 1.485, 0.606],
-        ['quad', 1.485, 0.606, 1.430, 0.695, 1.318, 0.720],
-        ['quad', 1.318, 0.720, 1.080, 0.716, 0.848, 0.655],
-        ['quad', 0.848, 0.655, 0.790, 0.470, 0.727, 0.318],
-        ['line', 0.727, 0.318, 0.800, 0.215],
+        // The rear body, closed: the seat's front face off the deck, the belly on from the deck's
+        // end into the boot floor the dock's feet stand on, the arch a constant gap off the rear
+        // tyre, the tail's underside, rear face and rounded tip, and the tail's top back to the seat.
+        ['quad', 0.727, 0.2117, 0.775, 0.430, 0.838, 0.628],
+        ['quad', 0.845, 0.205, 0.8648, 0.2039, 0.9722, 0.253],
+        ['line', 0.9722, 0.253, 1.040, 0.284],
+        ['quad', 1.040, 0.284, 1.0637, 0.3371, 1.1111, 0.3709],
+        ['quad', 1.1111, 0.3709, 1.1584, 0.4047, 1.2164, 0.4097],
+        ['quad', 1.2164, 0.4097, 1.3664, 0.4228, 1.478, 0.488],
+        ['line', 1.478, 0.488, 1.538, 0.584],
+        ['quad', 1.538, 0.584, 1.560, 0.595, 1.560, 0.612],
+        ['quad', 1.560, 0.612, 1.560, 0.628, 1.528, 0.634],
+        ['quad', 1.402, 0.664, 1.490, 0.662, 1.528, 0.634],
 
-        // Tail lamp and grab rail. There is no seat/body joint line: the docked pod already
-        // runs across that part of the body, and a second diagonal there only crowded it.
-        ['line', 1.468, 0.505, 1.508, 0.492],
-        ['quad', 1.380, 0.730, 1.520, 0.690, 1.560, 0.590],
+        // The seat, cushioned, stepping up to the pillion. Its base is the boot lid: the one line
+        // the pod crosses on its way into the bay (DOCK.pod), so nothing else runs through there.
+        ['line', 0.838, 0.628, 1.402, 0.664],
+        ['quad', 0.838, 0.628, 0.834, 0.700, 0.912, 0.703],
+        ['quad', 0.912, 0.703, 1.030, 0.711, 1.140, 0.706],
+        ['quad', 1.140, 0.706, 1.170, 0.706, 1.184, 0.722],
+        ['quad', 1.184, 0.722, 1.290, 0.730, 1.380, 0.730],
+        ['quad', 1.380, 0.730, 1.412, 0.726, 1.402, 0.664],
 
-        // The running gear. Without these the wheels read as two loose circles parked beside
-        // the bodywork rather than as part of one machine. There is no muffler: this is an
-        // electric scooter, and the stub that used to sit here just read as a line stuck on
-        // the side of the rear tyre.
-        ['line', 0.350, 0.330, 0.212, 0.203],            // front fork leg
-        ['line', 1.140, 0.325, 1.228, 0.208],            // rear shock
+        // Tail lamp across the tip, and the pillion's grab handle: a rail off the tail's top behind
+        // the seat, up to the seat's height and back down, the gap under it where the hand goes.
+        ['quad', 1.552, 0.6255, 1.494, 0.604, 1.5152, 0.5475],
+        ['quad', 1.4383, 0.6619, 1.434, 0.727, 1.474, 0.727],
+        ['quad', 1.474, 0.727, 1.526, 0.727, 1.5127, 0.6432],
+
+        // The rear fender round the back of the tyre, its inner edge on the arch's own circle.
+        // No shock and no swingarm: the wheel reads as tyre, rim and hub, nothing across it.
+        ['quad', 1.2164, 0.4097, 1.2845, 0.4157, 1.3434, 0.381],
+        ['quad', 1.3434, 0.381, 1.4023, 0.3463, 1.4301, 0.2839],
+        ['quad', 1.3034, 0.4224, 1.4064, 0.3911, 1.4502, 0.2928],
+        ['line', 1.4301, 0.2839, 1.4502, 0.2928],
+
+        // The running gear: the front fork leg, from under the mudguard down to the tyre. It
+        // stops at the tyre rather than running across it to the hub, as the rear wheel has
+        // nothing across it either; the fender and the arch tie the rear wheel to the body.
+        ['line', 0.378, 0.3557, 0.3316, 0.3131],            // front fork leg
       ],
     };
 
